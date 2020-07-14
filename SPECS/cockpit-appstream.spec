@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        220
+Version:        222.1
 Release: 1%{?dist}
 #
 # This file is maintained at the following location:
@@ -165,7 +165,13 @@ exec 2>&1
 %define testsuite_fail || true
 %endif
 %endif
-make -j4 check %{?testsuite_fail}
+# HACK: RHEL i686 builders hang after running all tests; not a supported architecture, so don't bother
+%if 0%{?rhel} >= 8
+%ifarch i686
+%define testsuite_skip #
+%endif
+%endif
+%{?testsuite_skip} make -j4 check %{?testsuite_fail}
 
 %install
 make install DESTDIR=%{buildroot}
@@ -720,6 +726,17 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Fri Jun 26 2020 Matej Marusak <mmarusak@redhat.com> - 222.1-1
+- Some integration test fixes for dist-git gating
+
+* Wed Jun 24 2020 Matej Marusak <mmarusak@redhat.com> - 222-1
+- Localization updates
+
+* Sun Jun 14 2020 Martin Pitt <mpitt@redhat.com> - 221-1
+- machines: Remove --noreboot parameter to virt-install for VM installation
+  (rhbz#1750637)
+- Translation updates
+
 * Thu May 28 2020 Matej Marusak <mmarusak@redhat.com> - 220-1
 - Storage: Improve side panel on details page
 
