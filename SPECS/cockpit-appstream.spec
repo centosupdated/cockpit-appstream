@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        224
+Version:        224.1
 Release: 1%{?dist}
 #
 # Copyright (C) 2014-2020 Red Hat, Inc.
@@ -91,6 +91,7 @@ BuildRequires: pkgconfig(polkit-agent-1) >= 0.105
 BuildRequires: pam-devel
 
 BuildRequires: autoconf automake
+BuildRequires: make
 BuildRequires: /usr/bin/python3
 BuildRequires: gettext >= 0.19.7
 %if %{defined build_dashboard}
@@ -742,6 +743,11 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Wed Aug 05 2020 Matej Marusak <mmarusak@redhat.com> - 224.1-1
+- machines: add padding to storage pools list cells (rhbz#1857500)
+- machines: Fix OS autodetection in create VM dialog (rhbz#1862333)
+- machines: Fix TypeError for OSRow in VM creation dialog (rhbz#1862106)
+
 * Thu Jul 23 2020 Martin Pitt <mpitt@redhat.com> - 224-1
 - Translation updates
 - Machines: Remove creation of user account (rhbz#1853918)
