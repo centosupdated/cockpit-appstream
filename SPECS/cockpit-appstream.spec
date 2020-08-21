@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        224.1
+Version:        224.2
 Release: 1%{?dist}
 #
 # Copyright (C) 2014-2020 Red Hat, Inc.
@@ -743,6 +743,10 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Wed Aug 19 2020 Matej Marusak <mmarusak@redhat.com> - 224.2-1
+- lib: Include current directory in FileAutoComplete option listing (rhbz#1866995)
+- lib: Make sure that the expandable part of table rows has unique key (rhbz#1865821)
+
 * Wed Aug 05 2020 Matej Marusak <mmarusak@redhat.com> - 224.1-1
 - machines: add padding to storage pools list cells (rhbz#1857500)
 - machines: Fix OS autodetection in create VM dialog (rhbz#1862333)
