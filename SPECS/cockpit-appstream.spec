@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        235
+Version:        236
 Release: 1%{?dist}
 #
 # Copyright (C) 2014-2020 Red Hat, Inc.
@@ -436,7 +436,6 @@ Recommends: (reportd >= 0.7.1 if abrt)
 # NPM modules which are also available as packages
 Provides: bundled(js-jquery) = 3.5.1
 Provides: bundled(js-moment) = 2.29.1
-Provides: bundled(nodejs-flot) = 0.8.3
 Provides: bundled(xstatic-bootstrap-datepicker-common) = 1.9.0
 Provides: bundled(xstatic-patternfly-common) = 3.59.5
 
@@ -698,6 +697,14 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Fri Jan 22 2021 Martin Pitt <mpitt@redhat.com> - 236-1
+- machines: Fix unstable VNC console (rhbz#1750642)
+- machines: Fix alert close property in the VM details (rhbz#1918147)
+- machines: Fix crash when volumes disappear before starting installation (rhbz#1918156)
+- machines: Fix crash when undefining created VM before starting installation (rhbz#1916597)
+- machines: Fix shutting down transient VM (rhbz#1916595)
+- machines: Fix VM detail page's "Install" button (rhbz#1916120)
+
 * Fri Jan 08 2021 Matej Marusak <mmarusak@redhat.com> - 235-1
 - machines: Fix check of cpu configuration between active/inactive XML (rhbz#1913205)
 - machines: Fix rounding of memory when switching from MB to GB (rhbz#1908683)
