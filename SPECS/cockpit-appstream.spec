@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        249
+Version:        250
 Release: 1%{?dist}
 #
 # Copyright (C) 2014-2020 Red Hat, Inc.
@@ -35,7 +35,7 @@ Release: 1%{?dist}
 # by tools/gen-spec-dependencies during "make dist", but keep a hardcoded fallback
 %define required_base 122
 
-%define machines_version 248
+%define machines_version 249.1
 
 # we generally want CentOS packages to be like RHEL; special cases need to check %{centos} explicitly
 %if 0%{?centos}
@@ -751,6 +751,12 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Wed Aug 04 2021 Martin Pitt <mpitt@redhat.com> - 250-1
+- Software Updates: Introduce basic kpatch support
+- Software Updates: Handle unregistered RHEL systems with non-CDN OS repository
+  (rhbz#1970057)
+- Machines: Read qemu.conf to get spice/vnc address (rhbz#1963701)
+
 * Wed Jul 21 2021 Matej Marusak <mmarusak@redhat.com> - 249-1
 - Machines: Fix input for "Target Path" when Creating storage pool (rhbz#1866225)
 - Machines: Don't round or floor memory and storage size unnecessarily (rhbz#1979152)
