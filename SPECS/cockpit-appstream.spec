@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        250
+Version:        251
 Release: 1%{?dist}
 #
 # Copyright (C) 2014-2020 Red Hat, Inc.
@@ -35,7 +35,7 @@ Release: 1%{?dist}
 # by tools/gen-spec-dependencies during "make dist", but keep a hardcoded fallback
 %define required_base 122
 
-%define machines_version 249.1
+%define machines_version 250.1
 
 # we generally want CentOS packages to be like RHEL; special cases need to check %{centos} explicitly
 %if 0%{?centos}
@@ -751,6 +751,9 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Thu Aug 19 2021 Matej Marusak <mmarusak@redhat.com> - 251-1
+- Machines: Always show current disk bus type (rhbz#1985256)
+
 * Wed Aug 04 2021 Martin Pitt <mpitt@redhat.com> - 250-1
 - Software Updates: Introduce basic kpatch support
 - Software Updates: Handle unregistered RHEL systems with non-CDN OS repository
