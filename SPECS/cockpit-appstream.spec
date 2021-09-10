@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        251
+Version:        251.1
 Release: 1%{?dist}
 #
 # Copyright (C) 2014-2020 Red Hat, Inc.
@@ -751,6 +751,9 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Thu Sep 09 2021 Martin Pitt <mpitt@redhat.com> - 251.1-1
+- Translation updates (rhbz#1999041)
+
 * Thu Aug 19 2021 Matej Marusak <mmarusak@redhat.com> - 251-1
 - Machines: Always show current disk bus type (rhbz#1985256)
 
