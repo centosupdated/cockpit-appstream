@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        263
+Version:        264
 Release: 1%{?dist}
 #
 # Copyright (C) 2014-2020 Red Hat, Inc.
@@ -31,7 +31,7 @@ Release: 1%{?dist}
 # by tools/gen-spec-dependencies during "make dist", but keep a hardcoded fallback
 %define required_base 122
 
-%define machines_version 261
+%define machines_version 262
 
 # we generally want CentOS packages to be like RHEL; special cases need to check %{centos} explicitly
 %if 0%{?centos}
@@ -716,6 +716,10 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Fri Feb 25 2022 Martin Pitt <mpitt@redhat.com> - 264-1
+- Machines: Fix broken VM deletion dialog layout
+- Translation updates
+
 * Thu Feb 17 2022 Martin Pitt <mpitt@redhat.com> - 263-1
 - Overview: Show scheduled shutdowns
 - Networking: Add firewall service description
