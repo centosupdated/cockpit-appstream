@@ -1,5 +1,5 @@
 # This spec file has been automatically updated
-Version:        269
+Version:        270
 Release: 1%{?dist}
 #
 # Copyright (C) 2014-2020 Red Hat, Inc.
@@ -31,7 +31,7 @@ Release: 1%{?dist}
 # by tools/gen-spec-dependencies during "make dist", but keep a hardcoded fallback
 %define required_base 122
 
-%define machines_version 268
+%define machines_version 269
 
 # we generally want CentOS packages to be like RHEL; special cases need to check %{centos} explicitly
 %if 0%{?centos}
@@ -715,6 +715,9 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Wed May 25 2022 Martin Pitt <mpitt@redhat.com> - 270-1
+- Machines: Redesign content removal dialogs
+
 * Mon May 16 2022 Martin Pitt <mpitt@redhat.com> - 269-1
 - Show base-10 units by default (rhbz#1970119)
 - Apps: Fix i18n (rhbz#2018389)
