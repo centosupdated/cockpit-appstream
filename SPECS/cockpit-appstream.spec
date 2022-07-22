@@ -28,7 +28,7 @@
 # we maintain the basic/optional split, then it can be replaced with just %{version}.
 %define required_base 266
 
-%define machines_version 271
+%define machines_version 272
 
 # we generally want CentOS packages to be like RHEL; special cases need to check %{centos} explicitly
 %if 0%{?centos}
@@ -51,7 +51,7 @@ Summary:        Web Console for Linux servers
 License:        LGPLv2+
 URL:            https://cockpit-project.org/
 
-Version:        272
+Version:        273
 Release:        1%{?dist}
 Source0:        https://github.com/cockpit-project/cockpit/releases/download/%{version}/cockpit-%{version}.tar.xz
 Source1:        https://github.com/cockpit-project/cockpit-machines/releases/download/%{machines_version}/cockpit-machines-%{machines_version}.tar.xz
@@ -187,23 +187,10 @@ install -p -m 644 tools/cockpit.pam $RPM_BUILD_ROOT%{_sysconfdir}/pam.d/cockpit
 rm -f %{buildroot}/%{_libdir}/cockpit/*.so
 install -D -p -m 644 AUTHORS COPYING README.md %{buildroot}%{_docdir}/cockpit/
 
-# only ship deprecated PatternFly API for stable releases
-%if 0%{?rhel} == 8
-    if [ -f %{buildroot}/%{_datadir}/cockpit/base1/cockpit.css.gz ]; then
-        ln -s cockpit.css.gz %{buildroot}/%{_datadir}/cockpit/base1/patternfly.css.gz
-    elif [ -f %{buildroot}/%{_datadir}/cockpit/base1/cockpit.css ]; then
-        ln -s cockpit.css %{buildroot}/%{_datadir}/cockpit/base1/patternfly.css
-    else
-        echo >&2 Neither cockpit.css.gz nor cockpit.css exists.
-        exit 1
-    fi
-%endif
-
 # Build the package lists for resource packages
 # cockpit-bridge is the basic dependency for all cockpit-* packages, so centrally own the page directory
 echo '%dir %{_datadir}/cockpit' > base.list
 echo '%dir %{_datadir}/cockpit/base1' >> base.list
-echo '%dir %{_datadir}/cockpit/base1/fonts' >> base.list
 find %{buildroot}%{_datadir}/cockpit/base1 -type f -o -type l >> base.list
 echo '%{_sysconfdir}/cockpit/machines.d' >> base.list
 echo %{buildroot}%{_datadir}/polkit-1/actions/org.cockpit-project.cockpit-bridge.policy >> base.list
@@ -712,6 +699,10 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Thu Jul 21 2022 Martin Pitt <mpitt@redhat.com> - 273-1
+ - Software Updates: Optionally reboot after updating
+ - Machines: Show toast notication if VM's storage deletion fails (rhbz#2105984)
+
 * Thu Jun 23 2022 Matej Marusak <mmarusak@redhat.com> - 272-1
 - Translation updates
 
@@ -768,7 +759,7 @@ via PackageKit.
 - Machines: Use cockpit's proxy API for monitoring libvirt service changes (rhbz#1974223)
 - Machines: Fix ooops when press the down arrow several times when inputting custom path (rhbz#1977554)
 
-* Thu Jul 09 2021 Katerina Koukiou <kkoukiou@redhat.com> - 248-1
+* Fri Jul 09 2021 Katerina Koukiou <kkoukiou@redhat.com> - 248-1
 - Machines: Share host files with the guest using virtiofs
 - Machines: Show list of pass-through devices
 
@@ -788,7 +779,7 @@ via PackageKit.
 - Several UI alignment fixes
 - Updates: Show PackageKit errors properly
 
-* Thu Feb 19 2021 Katerina Koukiou <kkoukiou@redhat.com> - 238-1
+* Fri Feb 19 2021 Katerina Koukiou <kkoukiou@redhat.com> - 238-1
 - machines: VM disk creation supports a custom path
 - Updates: List outdated software that needs a restart
 
