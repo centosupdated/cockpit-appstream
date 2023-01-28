@@ -28,7 +28,7 @@
 # we maintain the basic/optional split, then it can be replaced with just %{version}.
 %define required_base 266
 
-%define machines_version 281
+%define machines_version 282
 
 # we generally want CentOS packages to be like RHEL; special cases need to check %{centos} explicitly
 %if 0%{?centos}
@@ -51,7 +51,7 @@ Summary:        Web Console for Linux servers
 License:        LGPLv2+
 URL:            https://cockpit-project.org/
 
-Version:        283
+Version:        284
 Release:        1%{?dist}
 Source0:        https://github.com/cockpit-project/cockpit/releases/download/%{version}/cockpit-%{version}.tar.xz
 Source1:        https://github.com/cockpit-project/cockpit-machines/releases/download/%{machines_version}/cockpit-machines-%{machines_version}.tar.xz
@@ -709,6 +709,11 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Thu Jan 26 2023 Martin Pitt <mpitt@redhat.com> - 284-1
+- Storage: Set up a system to use NBDE
+- Machines: Option to forcefully revert a snapshot
+- Fix tabular numbers font
+
 * Wed Jan 11 2023 Katerina Koukiou <kkoukiou@redhat.com> - 283-1
 - Machines: Summarize system and user session differences
 - Machines: Virtual watchdog device support
